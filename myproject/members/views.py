@@ -5,7 +5,7 @@ from .models import Members
 
 def members(request):
     mymembers = Members.objects.all().values()
-    template = loader.get_template('firstclub.html')
+    template = loader.get_template('All_Members.html')
     context = {
         'mymembers':mymembers,
     }
@@ -13,7 +13,7 @@ def members(request):
 
 def details(request, id):
     mymember = Members.objects.get(id=id)
-    template = loader.get_template('details.html')
+    template = loader.get_template('Details.html')
     context = {
         'mymember': mymember,
     }
